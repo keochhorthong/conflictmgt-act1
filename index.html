@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>២ថ្ងៃមុនព្រឹត្តិការណ៍ — សេណារីយ៉ូគ្រប់គ្រងជម្លោះ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Khmer:wght@500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1E1B;
+    --bg-2: #142823;
+    --panel: #17322C;
+    --panel-2: #1D3B33;
+    --line: #2C4B42;
+    --gold: #B8923D;
+    --gold-soft: #E4C878;
+    --ivory: #F1E9D8;
+    --muted: #9FB3AC;
+    --rust: #B5583F;
+    --jade: #4C9A78;
+    --amber: #D9A441;
+    --slate: #6B7D8C;
+    --mauve: #A66E86;
+    --good: #4C9A78;
+    --warn: #C77B4A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(45deg, rgba(184,146,61,0.035) 0px, rgba(184,146,61,0.035) 2px, transparent 2px, transparent 26px),
+      repeating-linear-gradient(-45deg, rgba(184,146,61,0.03) 0px, rgba(184,146,61,0.03) 2px, transparent 2px, transparent 26px),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    font-family:'Noto Sans Khmer','Noto Serif Khmer',sans-serif;
+    color:var(--ivory);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 14px 60px;
+  }
+  .wrap{ width:100%; max-width:640px; }
+
+  .eyebrow{
+    font-size:13px; color:var(--gold-soft); letter-spacing:0.3px;
+    display:flex; align-items:center; gap:8px; margin-bottom:10px;
+  }
+  .eyebrow .dot{ width:6px;height:6px;border-radius:50%;background:var(--gold-soft); }
+
+  h1.title{
+    font-family:'Noto Serif Khmer',serif;
+    font-weight:700; color:var(--gold-soft);
+    font-size:30px; line-height:1.5; margin:0 0 6px;
+  }
+  .subtitle{ color:var(--muted); font-size:16px; line-height:1.9; margin:0 0 20px; }
+
+  .card{
+    background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    margin-bottom:18px;
+  }
+
+  .stepper{ display:flex; gap:8px; align-items:center; margin-bottom:16px; }
+  .step-pill{
+    font-size:13px; color:var(--muted); background:rgba(255,255,255,0.04);
+    border:1px solid var(--line); border-radius:999px; padding:5px 12px;
+  }
+  .timer-pill{
+    font-size:13px; color:var(--bg); background:var(--gold-soft);
+    border-radius:999px; padding:5px 14px; font-weight:600;
+    margin-left:auto;
+  }
+
+  .story p{ font-size:17px; line-height:2; margin:0 0 14px; color:var(--ivory); }
+  .question{
+    font-family:'Noto Serif Khmer',serif; font-weight:600;
+    color:var(--gold-soft); font-size:18px; margin:18px 0 14px; line-height:1.8;
+  }
+
+  .choice-btn{
+    display:block; width:100%; text-align:right; direction:rtl;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line); border-radius:12px;
+    color:var(--ivory); font-family:inherit; font-size:16px; line-height:1.8;
+    padding:15px 18px; margin-bottom:11px; cursor:pointer;
+    transition: all 0.18s ease;
+  }
+  .choice-btn:hover, .choice-btn:focus-visible{
+    background:rgba(228,200,120,0.08);
+    border-color:var(--gold);
+    transform: translateX(-2px);
+    outline:none;
+  }
+  .choice-btn:focus-visible{ box-shadow:0 0 0 3px rgba(228,200,120,0.25); }
+
+  .mode-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; color:var(--bg);
+    background:var(--gold-soft); border-radius:999px; padding:6px 14px;
+    margin-bottom:14px;
+  }
+  .mode-chip .swatch{ width:9px;height:9px;border-radius:50%; }
+
+  .insight-box{
+    background:rgba(255,255,255,0.035);
+    border-left:3px solid var(--gold);
+    border-radius:8px;
+    padding:14px 16px; margin-top:16px;
+  }
+  .insight-box .label{ font-size:13px; color:var(--gold-soft); font-weight:600; margin-bottom:6px; }
+  .insight-box p{ font-size:15px; line-height:1.9; margin:0; color:var(--ivory); }
+
+  .ending-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:700; border-radius:999px;
+    padding:7px 16px; margin-bottom:16px;
+  }
+  .ending-tag.good{ background:rgba(76,154,120,0.18); color:#8FD9B5; border:1px solid rgba(76,154,120,0.5); }
+  .ending-tag.warn{ background:rgba(199,123,74,0.18); color:#F0B587; border:1px solid rgba(199,123,74,0.5); }
+
+  .path-line{
+    font-size:15px; color:var(--muted); margin:14px 0 4px;
+  }
+  .path-line b{ color:var(--gold-soft); font-weight:600; }
+
+  .takeaway{
+    background:rgba(184,146,61,0.08);
+    border:1px solid rgba(184,146,61,0.35);
+    border-radius:12px; padding:16px 18px; margin-top:18px;
+  }
+  .takeaway .label{ font-size:13px; color:var(--gold-soft); font-weight:700; margin-bottom:8px; }
+  .takeaway p{ font-size:15px; line-height:1.9; margin:0; color:var(--ivory); }
+
+  .cta-row{ display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .btn{
+    font-family:inherit; font-size:16px; font-weight:600;
+    border-radius:10px; padding:13px 22px; cursor:pointer;
+    border:1px solid var(--line);
+  }
+  .btn-primary{ background:var(--gold); color:#1C1204; border:none; }
+  .btn-primary:hover{ background:var(--gold-soft); }
+  .btn-ghost{ background:transparent; color:var(--ivory); }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold-soft); }
+
+  .info-toggle{
+    background:none; border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; width:30px; height:30px; font-size:15px; font-weight:700;
+    cursor:pointer; margin-left:8px;
+  }
+  .info-toggle:hover{ border-color:var(--gold); color:var(--gold-soft); }
+
+  .info-panel{
+    display:none; margin-top:14px;
+  }
+  .info-panel.open{ display:block; }
+  .mode-def{
+    display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--line);
+  }
+  .mode-def:last-child{ border-bottom:none; }
+  .mode-def .swatch{ width:14px;height:14px;border-radius:50%; margin-top:5px; flex-shrink:0; }
+  .mode-def .name{ font-weight:700; color:var(--gold-soft); font-size:15px; margin-bottom:3px; }
+  .mode-def .name .en{ color:var(--muted); font-weight:500; font-size:13px; }
+  .mode-def .desc{ font-size:14px; color:var(--muted); line-height:1.8; }
+
+  /* Compass */
+  .compass-wrap{ }
+  .compass-title{
+    font-size:14px; color:var(--muted); margin-bottom:10px; font-weight:600;
+  }
+  .compass-svg{ width:100%; max-width:280px; display:block; margin:0 auto; }
+  .axis-label{ font-size:9px; fill:var(--muted); font-family:'Noto Sans Khmer',sans-serif; }
+  .zone-label{ font-size:9.5px; fill:var(--muted); font-family:'Noto Sans Khmer',sans-serif; }
+  .path-dot{ transition: all 0.4s ease; }
+  .path-stroke{
+    stroke:var(--gold-soft); stroke-width:2; fill:none;
+    stroke-dasharray:220; stroke-dashoffset:220;
+    animation: draw 0.7s ease forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .fade-in{ animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  footer.note{ text-align:center; color:var(--muted); font-size:13px; margin-top:8px; line-height:1.8; }
+
+  @media (max-width:420px){
+    .card{ padding:20px 16px; }
+    h1.title{ font-size:25px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span class="dot"></span>ការគ្រប់គ្រងជម្លោះ &middot; TKI Mode-Sequencing</div>
+  <h1 class="title" id="mainTitle">២ថ្ងៃមុនព្រឹត្តិការណ៍</h1>
+  <p class="subtitle" id="mainSubtitle">សេណារីយ៉ូសម្រេចចិត្ត — ស្វែងយល់ពីរបៀបគ្រប់គ្រងជម្លោះទាំង៥ តាមគំរូ Thomas-Kilmann (TKI)</p>
+
+  <div class="card" id="stage"></div>
+  <div class="card" id="compassCard" style="display:none;">
+    <div class="compass-wrap">
+      <div class="compass-title">ផែនទីការសម្រេចចិត្តរបស់អ្នក</div>
+      <svg class="compass-svg" viewBox="0 0 200 200" id="compassSvg">
+        <!-- axes -->
+        <line x1="20" y1="100" x2="180" y2="100" stroke="#2C4B42" stroke-width="1"/>
+        <line x1="100" y1="20" x2="100" y2="180" stroke="#2C4B42" stroke-width="1"/>
+        <text x="100" y="12" text-anchor="middle" class="axis-label">អះអាង</text>
+        <text x="100" y="195" text-anchor="middle" class="axis-label">មិនអះអាង</text>
+        <text x="186" y="103" text-anchor="start" class="axis-label">សហការ</text>
+        <text x="14" y="103" text-anchor="end" class="axis-label">មិនសហការ</text>
+
+        <circle cx="40" cy="40" r="4" fill="#B5583F" opacity="0.55"/>
+        <text x="40" y="30" text-anchor="middle" class="zone-label">យកឈ្នះ</text>
+
+        <circle cx="160" cy="40" r="4" fill="#4C9A78" opacity="0.55"/>
+        <text x="160" y="30" text-anchor="middle" class="zone-label">សហការ</text>
+
+        <circle cx="100" cy="100" r="4" fill="#D9A441" opacity="0.55"/>
+        <text x="100" y="115" text-anchor="middle" class="zone-label">សម្រុះសម្រួល</text>
+
+        <circle cx="40" cy="160" r="4" fill="#6B7D8C" opacity="0.55"/>
+        <text x="40" y="176" text-anchor="middle" class="zone-label">គេចពីគ្នា</text>
+
+        <circle cx="160" cy="160" r="4" fill="#A66E86" opacity="0.55"/>
+        <text x="160" y="176" text-anchor="middle" class="zone-label">សម្របតាម</text>
+
+        <g id="pathGroup"></g>
+      </svg>
+    </div>
+  </div>
+
+  <footer class="note">សម្រាប់វគ្គបណ្តុះបណ្តាល៖ ជំនាញគ្រប់គ្រងជម្លោះ &middot; Peng Huoth Group L&amp;D</footer>
+</div>
+
+<script>
+const MODES = {
+  competing:      { name:"ការយកឈ្នះគ្នា",     en:"Competing",      color:"#B5583F", x:40,  y:40  },
+  collaborating:  { name:"ការសហការគ្នា",       en:"Collaborating",  color:"#4C9A78", x:160, y:40  },
+  compromising:   { name:"ការសម្រុះសម្រួលគ្នា", en:"Compromising",  color:"#D9A441", x:100, y:100 },
+  avoiding:       { name:"ការគេចពីគ្នា",       en:"Avoiding",       color:"#6B7D8C", x:40,  y:160 },
+  accommodating:  { name:"ការសម្របតាមគ្នា",    en:"Accommodating",  color:"#A66E86", x:160, y:160 }
+};
+
+const MODE_DEFS = [
+  { mode:"competing", desc:"ការប្រកាន់ជំហរផ្ទាល់ខ្លួនដោយមិនគិតពីផលប្រយោជន៍របស់អ្នកដទៃ។ វាស័ក្តិសមបំផុតសម្រាប់ការធ្វើសេចក្តីសម្រេចចិត្តឆាប់រហ័ស និងម៉ឺងម៉ាត់។" },
+  { mode:"collaborating", desc:"ការធ្វើការរួមគ្នាដើម្បីស្វែងរកដំណោះស្រាយឈ្នះ-ឈ្នះ ដែលបង្កើតភាពពេញចិត្តដល់គ្រប់ភាគីពាក់ព័ន្ធ។ វិធីនេះជួយលើកកម្ពស់ការយល់ចិត្តគ្នាទៅវិញទៅមក។" },
+  { mode:"compromising", desc:"ការស្វែងរកចំណុចកណ្តាល ដោយភាគីនីមួយៗសុខចិត្តលះបង់នូវអ្វីមួយខ្លះ។ វាមានប្រយោជន៍នៅពេលពេលវេលាមានកំណត់ ហើយត្រូវការដំណោះស្រាយជាបន្ទាន់។" },
+  { mode:"avoiding", desc:"ការចៀសវាង ឬផ្អាកជម្លោះទាំងស្រុង។ វាអាចមានប្រសិទ្ធភាពសម្រាប់រឿងបន្តិចបន្តួច ឬនៅពេលដែលត្រូវការពេលវេលាដើម្បីសម្រួលអារម្មណ៍ឱ្យត្រជាក់ចិត្ត។" },
+  { mode:"accommodating", desc:"ការយល់ស្របតាមបំណងរបស់អ្នកដទៃដើម្បីរក្សាសុខដុមរមនា។ វាស័ក្តិសមប្រើប្រាស់បំផុតនៅពេលដែលបញ្ហានោះមិនសូវមានសារៈសំខាន់ខ្លាំងសម្រាប់ភាគីម្ខាង។" }
+];
+
+const NODES = {
+
+  cover: { type:"cover" },
+
+  start: {
+    type:"decision", timer:"២ថ្ងៃទៀត", step:1,
+    text:[
+      "អ្នកឈ្មោះ សុវណ្ណ ជាប្រធានផ្នែកប្រតិបត្តិការ។ ២ថ្ងៃទៀតគឺជាថ្ងៃប្រារព្ធព្រឹត្តិការណ៍ខួបគម្រប់ខួបលើកទី១០ របស់ក្រុមហ៊ុន ដែលជាព្រឹត្តិការណ៍ធំបំផុតប្រចាំឆ្នាំ។",
+      "ព្រឹកនេះ ចន្ទនី ប្រធានផ្នែកទំនាក់ទំនង ជូនដំណឹងថា នាងនឹងផ្ទេរថវិកាបោះពុម្ភសៀវភៅកម្មវិធី ដែលផ្នែកអ្នកបានស្នើសុំរួច ទៅធ្វើប្រូម៉ូសិនតាមហ្វេសប៊ុកវិញ។ ផ្នែកអ្នកបានគ្រោងចែកសៀវភៅកម្មវិធីនៅទីតាំងព្រឹត្តិការណ៍ ហើយអ្នកព្រួយបារម្ភថា បើគ្មានឯកសារបោះពុម្ភ បុគ្គលិក និងភ្ញៀវដែលមកចូលរួមផ្ទាល់ នឹងខ្វះព័ត៌មានលម្អិតអំពីកម្មវិធី។"
+    ],
+    question:"អ្នកនឹងឆ្លើយតបនឹងចន្ទនីយ៉ាងដូចម្តេច?",
+    choices:[
+      { text:"ប្រកែកតវ៉ាថា ថវិកានេះជាកម្មសិទ្ធិរបស់ផ្នែកអ្នក ហើយមិនអាចផ្ទេរបានឡើយ", mode:"competing", next:"A" },
+      { text:"ស្នើសុំអង្គុយពិភាក្សាជាមួយចន្ទនី ដើម្បីស្វែងយល់ពីមូលហេតុ និងរកដំណោះស្រាយសម្រាប់សងខាង", mode:"collaborating", next:"B" },
+      { text:"ស្នើបែងចែកថវិកាជាពាក់កណ្ដាលភ្លាមៗ ដើម្បីអោយសងខាងទទួលបានផ្នែកខ្លះ", mode:"compromising", next:"C" },
+      { text:"មិននិយាយអ្វីទេ ទុកឲ្យចន្ទនីសម្រេចចិត្តទៅ ដើម្បីជៀសវាងទំនាស់មុនព្រឹត្តិការណ៍ធំ", mode:"avoiding", next:"D" },
+      { text:"យល់ព្រមអោយចន្ទនីយកថវិកាទៅ ព្រោះគិតថាការផ្សព្វផ្សាយអនឡាញប្រហែលជាមានប្រយោជន៍ជាង", mode:"accommodating", next:"E" }
+    ]
+  },
+
+  A: {
+    type:"decision", timer:"១ថ្ងៃទៀត", step:2,
+    text:[
+      "ចន្ទនីមានអារម្មណ៍ថាមិនត្រូវបានគេគោរព ហើយឆ្លើយថា នាងនឹងលើកបញ្ហានេះទៅជួប អ្នកគ្រប់គ្រងទូទៅ (GM) ដោយផ្ទាល់។ ទំនាក់ទំនងការងាររវាងអ្នកទាំងពីរចាប់ផ្ដើមតានតឹង។ រសៀលនោះ GM ស្នើឲ្យអ្នកទាំងពីរជួបគ្នាម្តងទៀត មុននឹងសម្រេចចិត្តចុងក្រោយ។"
+    ],
+    question:"អ្នកនឹងចូលរួមកិច្ចប្រជុំនេះយ៉ាងដូចម្តេច?",
+    choices:[
+      { text:"រក្សាជំហរដដែល មិនចុះចាញ់ឡើយ", mode:"competing", next:"A1" },
+      { text:"ព្យាយាមស្តាប់ចន្ទនីឲ្យបានច្បាស់ និងស្វែងរកដំណោះស្រាយរួមគ្នា", mode:"collaborating", next:"A2" }
+    ]
+  },
+  A1: {
+    type:"end", tag:"warn",
+    narrative:"GM ត្រូវសម្រេចចិត្តជំនួសអ្នកទាំងពីរ ដោយបែងចែកថវិកាតាមអំពើចិត្ត។ លទ្ធផលមិនសមស្របនឹងតម្រូវការជាក់ស្តែងរបស់ភាគីណាមួយឡើយ ហើយទំនាក់ទំនងរវាងអ្នកនិងចន្ទនីនៅតែតានតឹងបន្តរហូតដល់ថ្ងៃព្រឹត្តិការណ៍។",
+    insight:"ការយកឈ្នះគ្នា អាចមានប្រយោជន៍ពេលត្រូវការសម្រេចចិត្តលឿន ប៉ុន្តែប្រសិនបើប្រើជាប់លាប់ដោយមិនបើកចិត្តស្តាប់ភាគីម្ខាងទៀត វាអាចនាំឲ្យខូចទំនាក់ទំនង និងបង្ខំឲ្យអ្នកផ្សេងចូលមកសម្រេចចិត្តជំនួស។"
+  },
+  A2: {
+    type:"end", tag:"good",
+    narrative:"តាមរយៈការសន្ទនាដោយបើកចិត្ត អ្នកដឹងថា ចន្ទនីព្រួយបារម្ភពីការខាតបង់ថវិកា ប្រូម៉ូសិនអនឡាញ ប្រសិនបើមិនប្រើប្រាស់ទាន់ពេល។ អ្នកទាំងពីររកឃើញដំណោះស្រាយ៖ ចែកថវិកាមួយផ្នែកបោះពុម្ភសៀវភៅកម្មវិធីតិចទំហំ គុណភាពខ្ពស់ និងផ្នែកខ្លះទៀតបន្តប្រូម៉ូសិនអនឡាញ។ ព្រឹត្តិការណ៍ជោគជ័យ ហើយទំនាក់ទំនងចាប់ផ្ដើមងើបឡើងវិញ។",
+    insight:"ការផ្លាស់ប្ដូរពីការយកឈ្នះគ្នា ទៅការសហការគ្នា នៅពេលឃើញថាវិធីដំបូងមិនដំណើរការ បង្ហាញពីភាពបត់បែន។ ក៏ប៉ុន្តែ ប្រសិនបើចាប់ផ្តើមការសហការគ្នាតាំងពីដើម ភាពតានតឹង និងការខូចខាតទំនាក់ទំនងអាចជៀសវាងបានទាំងស្រុង។"
+  },
+
+  B: {
+    type:"decision", timer:"១ថ្ងៃទៀត", step:2,
+    text:[
+      "ចន្ទនីព្រមអង្គុយពិភាក្សា។ បន្ទាប់ពីជិត១ម៉ោង អ្នកយល់ថា ចន្ទនីព្រួយបារម្ភពីការខាតបង់ថវិកា ប្រូម៉ូសិនអនឡាញ ប្រសិនបើមិនប្រើប្រាស់ទាន់ពេល។ ក្នុងពេលជជែកនោះ អ្នកសម្គាល់ឃើញថា ម៉ោងកំណត់បញ្ជាទិញជាមួយរោងពុម្ភ សល់តែពាក់កណ្ដាលថ្ងៃទៀតប៉ុណ្ណោះ។"
+    ],
+    question:"អ្នកនឹងបន្តយ៉ាងដូចម្តេច?",
+    choices:[
+      { text:"បន្តពិភាក្សាស៊ីជម្រៅបន្ថែម ដើម្បីរកដំណោះស្រាយពេញលេញបំផុត", mode:"collaborating", next:"B1" },
+      { text:"ស្នើសម្រេចចិត្តរហ័ស ដោយបែងចែកថវិកាមួយផ្នែកសម្រាប់សៀវភៅកម្មវិធី និងមួយផ្នែកសម្រាប់អនឡាញ ព្រោះពេលវេលាមិនសល់ច្រើន", mode:"compromising", next:"B2" }
+    ]
+  },
+  B1: {
+    type:"end", tag:"warn",
+    narrative:"អ្នកទាំងពីរបន្តជជែកគ្នារហូតដល់ម៉ោងកំណត់របស់រោងពុម្ភកន្លងផុតទៅ។ ទោះជាមានគំនិតល្អ ប៉ុន្តែព្រោះខកខានពេលកំណត់ ផ្នែកអ្នកត្រូវប្រើសម្ភារៈចាស់ជំនួសវិញ ដែលមិនគ្រប់ព័ត៌មានទាំងស្រុង។",
+    insight:"ការសហការគ្នា ផ្តល់ដំណោះស្រាយគុណភាពខ្ពស់ តែត្រូវការពេលវេលា។ នៅពេលមានកំណត់ពេលពិត ការចេះបត់ចេញទៅជាការសម្រុះសម្រួលគ្នា ដើម្បីធានាថាការសម្រេចចិត្តកើតឡើងទាន់ពេល ក៏ជាចំណុចសំខាន់ដែរ។"
+  },
+  B2: {
+    type:"end", tag:"good",
+    narrative:"អ្នកទាំងពីរយល់ព្រមបែងចែកថវិកា ៦០ភាគរយសម្រាប់សៀវភៅកម្មវិធីគុណភាពខ្ពស់ចំនួនតិច និង៤០ភាគរយសម្រាប់ប្រូម៉ូសិនអនឡាញ។ ការបញ្ជាទិញត្រូវបានប្រគល់ទាន់ពេល ព្រឹត្តិការណ៍ជោគជ័យល្អ ហើយទំនាក់ទំនងរវាងផ្នែកទាំងពីរកាន់តែរឹងមាំ។",
+    insight:"នេះជាគំរូនៃលំដាប់ការប្រើរបៀបគ្រប់គ្រងជម្លោះដ៏ល្អ៖ ចាប់ផ្តើមដោយការសហការគ្នា ដើម្បីយល់ពីតម្រូវការពិត រួចបត់បែនទៅជាការសម្រុះសម្រួលគ្នា នៅពេលពេលវេលាកំណត់តឹងតែង។"
+  },
+
+  C: {
+    type:"decision", timer:"១ថ្ងៃទៀត", step:2,
+    text:[
+      "ចន្ទនីយល់ព្រមភ្លាមៗ។ ថវិកាត្រូវបានបែងចែកជាពាក់កណ្ដាល ដោយមិនបានពិភាក្សាស៊ីជម្រៅពីមូលហេតុពិតរបស់គ្នាទេ។ ការសម្រេចចិត្តលឿន ប៉ុន្តែថ្ងៃបន្ទាប់ អ្នកសង្កេតឃើញថា ចំនួនសៀវភៅកម្មវិធីដែលទិញបាន តិចជាងតម្រូវការជាក់ស្តែងសម្រាប់ព្រឹត្តិការណ៍។"
+    ],
+    question:"អ្នកនឹងធ្វើដូចម្តេច?",
+    choices:[
+      { text:"ទទួលយកលទ្ធផលនេះទៅ ព្រោះពេលវេលាមិនសល់ច្រើនទៀត", mode:"accommodating", next:"C1" },
+      { text:"ត្រឡប់ទៅជជែកជាមួយចន្ទនីម្តងទៀត ដើម្បីកែសម្រួលការបែងចែកឲ្យសមស្របជាងមុន", mode:"collaborating", next:"C2" }
+    ]
+  },
+  C1: {
+    type:"end", tag:"warn",
+    narrative:"នៅថ្ងៃព្រឹត្តិការណ៍ សៀវភៅកម្មវិធីមិនគ្រប់គ្រាន់ ភ្ញៀវមួយចំនួនត្រូវអង្គុយដោយគ្មានឯកសារមើលកម្មវិធី។ ព្រឹត្តិការណ៍នៅតែដំណើរការ ប៉ុន្តែបទពិសោធន៍ភ្ញៀវមិនពេញលេញ។",
+    insight:"ការសម្រុះសម្រួលគ្នា ជួយសន្សំសំចៃពេលវេលា ប៉ុន្តែជួនកាលផ្តល់ដំណោះស្រាយដែលមិនត្រូវនឹងតម្រូវការជាក់ស្តែងទាំងស្រុង។ ការត្រួតពិនិត្យឡើងវិញ នៅពេលមានពេលវេលានៅសល់ ជាចំណុចសំខាន់។"
+  },
+  C2: {
+    type:"end", tag:"good",
+    narrative:"អ្នកទាំងពីររកឃើញថា មានពេលវេលាគ្រប់គ្រាន់ដើម្បីបញ្ជាទិញសៀវភៅកម្មវិធីបន្ថែមចំនួនតូចមួយ ពីរោងពុម្ភក្នុងស្រុក។ ចន្លោះខ្វះខាតត្រូវបានដោះស្រាយទាន់ពេល ព្រឹត្តិការណ៍ដំណើរការយ៉ាងរលូន។",
+    insight:"ការត្រឡប់ទៅពិនិត្យឡើងវិញនូវការសម្រុះសម្រួលគ្នាដំបូង នៅពេលមានព័ត៌មានថ្មី បង្ហាញពីភាពបត់បែន ដែលជាគន្លឹះមួយនៃការគ្រប់គ្រងជម្លោះប្រកបដោយប្រសិទ្ធភាព។"
+  },
+
+  D: {
+    type:"decision", timer:"១ថ្ងៃទៀត", step:2,
+    text:[
+      "អ្នកមិននិយាយអ្វីទាំងអស់។ ចន្ទនីយកថវិកាទៅតាមគំនិតរបស់នាង។ បញ្ហាហាក់ដូចជាស្ងប់ស្ងាត់មួយរយៈ ប៉ុន្តែមួយថ្ងៃមុនព្រឹត្តិការណ៍ សមាជិកផ្នែករបស់អ្នកសួរថា ហេតុអ្វីមិនមានសៀវភៅកម្មវិធីសម្រាប់ចែកនៅទីតាំង។ អ្នកដឹងថា បញ្ហានេះលែងអាចនៅស្ងាត់តទៅទៀតបានហើយ។"
+    ],
+    question:"អ្នកនឹងធ្វើដូចម្តេចឥឡូវនេះ?",
+    choices:[
+      { text:"បន្តមិននិយាយ ព្រោះគិតថាយឺតពេលពេកទៅហើយ", mode:"avoiding", next:"D1" },
+      { text:"ទាក់ទងចន្ទនីភ្លាមៗ ដើម្បីរកដំណោះស្រាយបន្ទាន់រួមគ្នា", mode:"collaborating", next:"D2" }
+    ]
+  },
+  D1: {
+    type:"end", tag:"warn",
+    narrative:"នៅថ្ងៃព្រឹត្តិការណ៍ ផ្នែកអ្នកគ្មានឯកសារបោះពុម្ភសោះឡើយ។ ភ្ញៀវមួយចំនួនមកចូលរួមព្រឹត្តិការណ៍ ប៉ុន្តែមិនទទួលបានព័ត៌មានលម្អិត។ បន្ទាប់ពីព្រឹត្តិការណ៍ ការស្តីបន្ទោសគ្នាទៅវិញទៅមកកើតឡើងក្នុងផ្នែក។",
+    insight:"ការគេចពីគ្នា អាចមានប្រយោជន៍ ដើម្បីផ្តល់ពេលឲ្យអារម្មណ៍ស្ងប់ជាមុនសិន ប៉ុន្តែប្រសិនបើគេចជៀសរហូតដល់ចុងក្រោយ បញ្ហានឹងវិលត្រឡប់មកវិញ ក្នុងស្ថានភាពដែលពិបាកដោះស្រាយជាងមុន។"
+  },
+  D2: {
+    type:"end", tag:"good",
+    narrative:"ការសន្ទនាបន្ទាន់ជាមួយចន្ទនី នាំឲ្យរកឃើញដំណោះស្រាយបន្ទាន់មួយ៖ ធ្វើ QR កូដភ្ជាប់ព័ត៌មានលម្អិតតាមទូរស័ព្ទ ជំនួសសៀវភៅកម្មវិធីបោះពុម្ភ។ ព្រឹត្តិការណ៍ដំណើរការទៅបាន ទោះមានភាពរវល់ខ្លះ។",
+    insight:"សូម្បីតែយឺតយ៉ាវ ការសម្រេចចិត្តដោះស្រាយភ្លាមៗ នៅតែជាការសម្រេចចិត្តត្រឹមត្រូវ ជាងការបន្តគេចពីគ្នា។ ក៏ប៉ុន្តែ ការសម្រេចចិត្តលឿនតាំងពីដើម នឹងផ្តល់ជម្រើសកាន់តែច្រើន។"
+  },
+
+  E: {
+    type:"decision", timer:"១ថ្ងៃទៀត", step:2,
+    text:[
+      "អ្នកយល់ព្រមឲ្យចន្ទនីភ្លាមៗ។ ក្រុមហ៊ុនចំណាយពេលរៀបចំយុទ្ធនាការអនឡាញពេញលេញ។ នៅថ្ងៃព្រឹត្តិការណ៍ អ្នកចូលរួមជាច្រើនដែលមកព្រឹត្តិការណ៍ផ្ទាល់ សួររកព័ត៌មានលម្អិតអំពីកម្មវិធី ដែលផ្នែកអ្នកមិនមានផ្តល់ជូន។ អ្នកសង្កេតឃើញថា តម្រូវការជាក់ស្តែងខុសពីអ្វីដែលបានគិតទុកជាមុន។"
+    ],
+    question:"អ្នកនឹងធ្វើដូចម្តេច?",
+    choices:[
+      { text:"សុំចន្ទនីជួយបែងចែកថវិកាមួយផ្នែកមកវិញ ដើម្បីបោះពុម្ភឯកសារបន្ថែមបន្ទាន់", mode:"compromising", next:"E1" },
+      { text:"ទទួលយកស្ថានភាពនេះទៅ ព្រោះគិតថាបានសម្រេចចិត្តរួចហើយ", mode:"accommodating", next:"E2" }
+    ]
+  },
+  E1: {
+    type:"end", tag:"good",
+    narrative:"ចន្ទនីយល់ព្រមចែកថវិកាមួយផ្នែកមកវិញភ្លាមៗ។ ផ្នែកអ្នកបោះពុម្ភឯកសារព័ត៌មានសង្ខេបចំនួនតូចមួយ ក្នុងរយៈពេលពីរបីម៉ោង ដើម្បីបំពេញតម្រូវការភ្ញៀវនៅទីតាំង។",
+    insight:"ការសម្របតាមគ្នា សមស្របនៅពេលបញ្ហាមានសារៈសំខាន់ចំពោះភាគីម្ខាងទៀតជាង។ ប៉ុន្តែនៅពេលព័ត៌មានថ្មីបង្ហាញថា បញ្ហាមានសារៈសំខាន់ជាងការគិតដំបូង ការស្នើសុំកែសម្រួល មិនមែនជាការផ្លាស់ប្តូរចិត្តឡើយ គឺជាការវិនិច្ឆ័យត្រឹមត្រូវ។"
+  },
+  E2: {
+    type:"end", tag:"warn",
+    narrative:"ផ្នែកអ្នកបន្តគ្មានឯកសារបោះពុម្ភ។ ភ្ញៀវមួយចំនួនចាកចេញ ដោយគ្មានព័ត៌មានគ្រប់គ្រាន់អំពីកម្មវិធី ហើយចំណាប់អារម្មណ៍ល្អចំពោះព្រឹត្តិការណ៍ក៏ថយចុះដែរ។",
+    insight:"ការសម្របតាមគ្នាដោយមិនត្រួតពិនិត្យឡើងវិញ នៅពេលស្ថានភាពផ្លាស់ប្តូរ អាចធ្វើឲ្យតម្រូវការពិតប្រាកដមិនត្រូវបានឆ្លើយតប។ ការវាយតម្លៃឡើងវិញជាទៀងទាត់ គឺជាផ្នែកមួយនៃការគ្រប់គ្រងជម្លោះប្រកបដោយប្រាជ្ញា។"
+  }
+};
+
+let path = []; // array of mode keys chosen, in order
+let infoOpen = false;
+
+function modeChip(modeKey){
+  const m = MODES[modeKey];
+  return `<div class="mode-chip"><span class="swatch" style="background:${m.color}"></span>អ្នកបានប្រើ៖ ${m.name}</div>`;
+}
+
+function modeDefsHtml(){
+  return MODE_DEFS.map(d => `
+    <div class="mode-def">
+      <span class="swatch" style="background:${MODES[d.mode].color}"></span>
+      <div>
+        <div class="name">${MODES[d.mode].name} <span class="en">(${MODES[d.mode].en})</span></div>
+        <div class="desc">${d.desc}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderCover(){
+  document.getElementById("stage").innerHTML = `
+    <div class="fade-in">
+      <p style="font-size:16px;line-height:2;color:var(--ivory);margin:0 0 16px;">
+        អ្នកនឹងចូលរួមក្នុងស្ថានភាពជម្លោះការងារជាក់ស្តែងមួយ។ រាល់ការសម្រេចចិត្តរបស់អ្នក នឹងនាំទៅរកលទ្ធផលខុសៗគ្នា។
+        សាកល្បងច្រើនផ្លូវ ដើម្បីមើលឃើញពីរបៀបគ្រប់គ្រងជម្លោះទាំង៥ តាមគំរូ Thomas-Kilmann (TKI)។
+      </p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="startStory()">ចាប់ផ្តើម</button>
+        <button class="info-toggle" onclick="toggleInfo()" title="ស្គាល់ពីរបៀបទាំង៥">?</button>
+      </div>
+      <div class="info-panel ${infoOpen?'open':''}" id="infoPanel">
+        <div style="margin-top:14px;">
+          ${modeDefsHtml()}
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("compassCard").style.display = "none";
+}
+
+function toggleInfo(){
+  infoOpen = !infoOpen;
+  const panel = document.getElementById("infoPanel");
+  if(panel) panel.classList.toggle("open", infoOpen);
+}
+
+function startStory(){
+  path = [];
+  render("start");
+}
+
+function render(nodeId){
+  const node = NODES[nodeId];
+  const stage = document.getElementById("stage");
+
+  if(node.type === "decision"){
+    let chipHtml = "";
+    if(path.length > 0){
+      chipHtml = modeChip(path[path.length-1]);
+    }
+    stage.innerHTML = `
+      <div class="fade-in">
+        <div class="stepper">
+          <span class="step-pill">ជំហានទី ${node.step === 1 ? '១':'២'} / ២</span>
+          <span class="timer-pill">${node.timer}</span>
+        </div>
+        ${chipHtml}
+        <div class="story">${node.text.map(p => `<p>${p}</p>`).join("")}</div>
+        <div class="question">${node.question}</div>
+        <div class="choices">
+          ${node.choices.map(c => `<button class="choice-btn" onclick="choose('${c.mode}','${c.next}')">${c.text}</button>`).join("")}
+        </div>
+      </div>
+    `;
+    document.getElementById("compassCard").style.display = path.length > 0 ? "block" : "none";
+    if(path.length > 0) updateCompass();
+  }
+
+  if(node.type === "end"){
+    const tagLabel = node.tag === "good" ? "✓ លទ្ធផលល្អ" : "⚠ មេរៀនសំខាន់";
+    const pathNames = path.map(m => MODES[m].name).join(" → ");
+    stage.innerHTML = `
+      <div class="fade-in">
+        <div class="ending-tag ${node.tag}">${tagLabel}</div>
+        ${modeChip(path[path.length-1])}
+        <div class="story"><p>${node.narrative}</p></div>
+        <div class="insight-box">
+          <div class="label">ការវិភាគតាមគំរូ TKI</div>
+          <p>${node.insight}</p>
+        </div>
+        <div class="path-line">ផ្លូវសម្រេចចិត្តរបស់អ្នក៖ <b>${pathNames}</b></div>
+        <div class="takeaway">
+          <div class="label">គន្លឹះសំខាន់</div>
+          <p>របៀបគ្រប់គ្រងជម្លោះដ៏ល្អបំផុត មិនមែនស្ថិតនៅត្រង់ការជ្រើសរើសរបៀបណាមួយឲ្យបានត្រឹមត្រូវតាំងពីដើមនោះទេ ប៉ុន្តែស្ថិតនៅត្រង់សមត្ថភាពសម្គាល់ថា ពេលណាគួរប្រកាន់ខ្ជាប់ ពេលណាគួរបត់បែន ហើយពេលណាគួរផ្លាស់ប្តូររបៀបទៅតាមស្ថានភាព ពេលវេលា និងសារៈសំខាន់នៃបញ្ហា។</p>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="startStory()">ចាប់ផ្តើមឡើងវិញ</button>
+          <button class="btn btn-ghost" onclick="toggleInfo(); renderInfoStandalone();" id="reviewBtn">ពិនិត្យរបៀបទាំង៥</button>
+        </div>
+        <div class="info-panel" id="infoPanelEnd"></div>
+      </div>
+    `;
+    updateCompass();
+  }
+}
+
+function renderInfoStandalone(){
+  const panel = document.getElementById("infoPanelEnd");
+  if(!panel) return;
+  if(infoOpen){
+    panel.classList.add("open");
+    panel.innerHTML = `<div style="margin-top:14px;">${modeDefsHtml()}</div>`;
+  } else {
+    panel.classList.remove("open");
+    panel.innerHTML = "";
+  }
+}
+
+function choose(mode, next){
+  path.push(mode);
+  render(next);
+}
+
+function updateCompass(){
+  document.getElementById("compassCard").style.display = "block";
+  const g = document.getElementById("pathGroup");
+  g.innerHTML = "";
+  if(path.length === 0) return;
+
+  const pts = path.map(m => MODES[m]);
+
+  if(pts.length > 1){
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for(let i=1;i<pts.length;i++){ d += ` L ${pts[i].x} ${pts[i].y}`; }
+    const pathEl = document.createElementNS("http://www.w3.org/2000/svg","path");
+    pathEl.setAttribute("d", d);
+    pathEl.setAttribute("class","path-stroke");
+    g.appendChild(pathEl);
+  }
+
+  pts.forEach((p, i) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx", p.x);
+    c.setAttribute("cy", p.y);
+    c.setAttribute("r", i === pts.length-1 ? 7 : 6);
+    c.setAttribute("fill", p.color);
+    c.setAttribute("stroke", "#0F1E1B");
+    c.setAttribute("stroke-width", "2");
+    c.setAttribute("class","path-dot");
+    g.appendChild(c);
+
+    const t = document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.setAttribute("x", p.x);
+    t.setAttribute("y", p.y - 10);
+    t.setAttribute("text-anchor","middle");
+    t.setAttribute("class","zone-label");
+    t.setAttribute("fill", "#E4C878");
+    t.setAttribute("font-weight","700");
+    t.textContent = String(i+1);
+    g.appendChild(t);
+  });
+}
+
+renderCover();
+</script>
+</body>
+</html>
